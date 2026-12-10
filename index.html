@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xierui Wang</title>
+<style>
+:root {
+  --paper: #faf9f5;
+  --ink: #202f2c;
+  --muted: #4e605b;
+  --green: #22594a;
+  --rule: #cdd4cb;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 18px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Helvetica Neue", Arial, sans-serif; }
+main, nav, footer { width: min(1040px, calc(100% - 80px)); margin-inline: auto; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:hover { color: #884829; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+nav { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+nav > a { padding: 3px; }
+nav div, .resources { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+nav div { gap: clamp(12px, 3vw, 34px); }
+nav a, .resources a, h3 a { text-decoration: none; }
+nav div a { padding-block: 6px; font-size: 14px; font-weight: 500; }
+nav div a:hover, h3 a:hover, .resources a:hover { text-decoration: underline; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) min(29%, 280px); align-items: center; gap: clamp(24px, 4vw, 52px); padding: clamp(48px, 6vw, 80px) 0 44px; border-bottom: 2px solid var(--green); }
+header img { display: block; width: 100%; height: auto; border-radius: 6px; }
+h1 { font: normal clamp(40px, 5vw, 62px)/1.1 var(--serif); letter-spacing: -.045em; }
+header p { max-width: 72ch; margin: 22px 0; font-size: clamp(16px, 1.6vw, 18px); color: var(--muted); }
+header .resources { gap: 10px; }
+header .resources a { display: inline-flex; align-items: center; min-height: 38px; padding: 5px 16px; border: 1px solid #b8c9bc; border-radius: 24px; font-size: 14px; }
+header .resources a:first-child { background: var(--green); border-color: var(--green); color: white; }
+section { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: 24px; padding-block: 36px; border-bottom: 1px solid var(--rule); }
+h2 { font: normal clamp(28px, 3vw, 36px)/1.18 var(--serif); letter-spacing: -.04em; }
+.news, .jobs { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 77px minmax(0, 1fr); gap: 16px; }
+.news li + li { margin-top: 14px; }
+.news time, .when, .publication { font: 12px/1.6 ui-monospace, Menlo, monospace; color: var(--green); }
+.news time { padding-top: 4px; white-space: nowrap; }
+.jobs li { position: relative; padding: 0 0 22px 21px; border-left: 1px solid var(--rule); }
+.jobs li:last-child { padding-bottom: 0; border-color: transparent; }
+.jobs li::before { content: ""; position: absolute; top: 4px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.when { display: block; margin-bottom: 3px; }
+.jobs strong { font-size: 17px; }
+.jobs p, article p { font-size: 15px; color: var(--muted); }
+#publications { display: block; }
+#publications h2 { margin-bottom: 24px; }
+article { display: grid; grid-template-columns: clamp(170px, 26%, 260px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 38px); padding-block: 24px; border-top: 1px solid var(--rule); }
+article:last-child { padding-bottom: 0; }
+article img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; background: white; border: 1px solid #dadfd7; border-radius: 5px; padding: 6px; }
+h3 { font: 600 clamp(20px, 2vw, 25px)/1.22 var(--serif); letter-spacing: -.02em; }
+h3 a { color: var(--ink); }
+.authors { margin-top: 8px; line-height: 1.5; }
+.authors strong { color: var(--ink); }
+.publication { margin: 6px 0 8px; font-weight: 600; }
+cite { font-style: normal; }
+article .resources { margin-top: 8px; font-size: 14px; }
+footer { padding: 20px 0 34px; text-align: right; font-size: 14px; }
+@media (max-width: 700px) {
+  main, nav, footer { width: calc(100% - 40px); }
+  header { grid-template-columns: 1fr; gap: 22px; }
+  header img { max-width: 240px; }
+  section { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 28px; }
+  .news li { grid-template-columns: 65px minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 560px) {
+  article { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  article img { max-width: 320px; }
+  header { padding-block: 40px 30px; }
+}
+</style></head><body id="top">
+<nav aria-label="Page navigation"><a href="#top" aria-label="Back to top" title="Dog Face by OpenMoji · CC BY-SA 4.0"><img src="images/dog-face.png" width="36" height="36" alt="" style="display:block"></a><div><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a></div></nav>
+<main><header><div><h1>Xierui Wang</h1><p>I’m a researcher at Alibaba Token Foundry working on video generation. My main focus is R2V data pipelines and post-training for video foundation models, including Wan3.0 and HappyWan. I earned my bachelor’s and master’s degrees in computer science at Zhejiang University, where my research focused on visual generative AI.</p><div class="resources"><a href="mailto:dogewxr@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=V7XTn9kAAAAJ">Google Scholar ↗</a></div></div><img src="images/gp.jpg" width="3024" height="4032" alt="Xierui Wang"></header>
+<section id="news"><h2>News</h2><ul class="news">
+<li><time datetime="2026-12">Dec 2026</time><span>I launched my first personal website.</span></li>
+<li><time datetime="2026-12">Dec 2026</time><span>HappyWan launched with support for generating 45-second videos in one go and using 70 sets of multimodal references. Try it at <a href="https://happywan.com/">happywan.com</a>.</span></li>
+<li><time datetime="2026-08">Aug 2026</time><span>Wan3.0 launched. Try it at <a href="https://wan.video/">wan.video</a>.</span></li>
+</ul></section>
+<section id="experience"><h2>Experience</h2><ul class="jobs"><li><span class="when">May 2025 – present</span><strong>Researcher, Alibaba</strong><p>I work on foundation models for video generation at ATH.</p></li>
+<li><span class="when">Sep 2022 – Mar 2025</span><strong>Master’s Student, Zhejiang University</strong><p>College of Computer Science and Technology</p></li>
+<li><span class="when">Sep 2018 – Jun 2022</span><strong>Undergraduate Student, Zhejiang University</strong><p>Chu Kochen Honors College</p></li></ul></section>
+<section id="publications"><h2>Publications</h2><div>
+<article>
+  <img src="images/redundancy.jpg" alt="" loading="lazy">
+  <div>
+    <h3><a href="https://doi.org/10.1007/s11263-026-02801-7">Rethinking Personalized T2I Diffusion Models from the Perspective of Redundancy</a></h3>
+    <p class="authors"><strong>Xierui Wang</strong>, Bohan Lei, Xiaoyin Xu, Fei Wu, Min Zhang</p>
+    <p class="publication"><cite>IJCV</cite> <time datetime="2026">2026</time></p>
+    <p>Pruning redundant weight updates and isolating subject-specific features reduces storage costs and overfitting in personalized diffusion models.</p>
+  </div>
+</article>
+<article>
+  <img src="images/inpo.jpg" alt="" loading="lazy">
+  <div>
+    <h3><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Lu_InPO_Inversion_Preference_Optimization_with_Reparametrized_DDIM_for_Efficient_Diffusion_CVPR_2025_paper.html">InPO: Inversion Preference Optimization with Reparametrized DDIM for Efficient Diffusion Model Alignment</a></h3>
+    <p class="authors">Yunhong Lu, Qichao Wang, Hengyuan Cao, <strong>Xierui Wang</strong>, Xiaoyin Xu, Min Zhang</p>
+    <p class="publication"><cite>CVPR</cite> <time datetime="2025">2025</time></p>
+    <p>InPO uses DDIM inversion to identify which latent variables to fine-tune when aligning a diffusion model with human image preferences.</p>
+  </div>
+</article>
+<article>
+  <img src="images/ms-diffusion.jpg" alt="" loading="lazy">
+  <div>
+    <h3><a href="https://arxiv.org/abs/2406.07209">MS-Diffusion: Multi-subject Zero-shot Image Personalization with Layout Guidance</a></h3>
+    <p class="authors"><strong>Xierui Wang</strong>, Siming Fu, Qihan Huang, Wanggui He, Hao Jiang</p>
+    <p class="publication"><cite>ICLR</cite> <time datetime="2025">2025</time></p>
+    <p>MS-Diffusion uses layout guidance to place multiple reference subjects in a generated scene while preserving their appearance without test-time fine-tuning.</p>
+    <div class="resources"><a href="https://ms-diffusion.github.io/">Project page ↗</a><a href="https://github.com/MS-Diffusion/MS-Diffusion">GitHub ↗</a></div>
+  </div>
+</article>
+<article>
+  <img src="images/mars.jpg" alt="" loading="lazy">
+  <div>
+    <h3><a href="https://doi.org/10.1609/aaai.v39i16.33882">MARS: Mixture of Auto-Regressive Models for Fine-grained Text-to-image Synthesis</a></h3>
+    <p class="authors">Wanggui He, Siming Fu, Mushui Liu, <strong>Xierui Wang</strong>, Wenyi Xiao, Fangxun Shu, Yi Wang, Lei Zhang, Zhelun Yu, Haoyuan Li, Ziwei Huang, Leilei Gan, Hao Jiang</p>
+    <p class="publication"><cite>AAAI</cite> <time datetime="2025">2025</time></p>
+    <p>MARS pairs a frozen language model with a trainable visual expert to generate images from detailed English and Chinese prompts.</p>
+  </div>
+</article>
+<article>
+  <img src="images/transliver.jpg" alt="" loading="lazy">
+  <div>
+    <h3><a href="https://doi.org/10.1007/978-3-031-43895-0_31">TransLiver: A Hybrid Transformer Model for Multi-phase Liver Lesion Classification</a></h3>
+    <p class="authors"><strong>Xierui Wang</strong>, Hanning Ying, Xiaoyin Xu, Xiujun Cai, Min Zhang</p>
+    <p class="publication"><cite>MICCAI</cite> <time datetime="2023">2023</time></p>
+    <p>TransLiver combines features from multiple CT phases using cross-phase attention to classify liver lesions.</p>
+  </div>
+</article>
+</div></section></main><footer><a href="#top">Back to top ↑</a></footer></body></html>
